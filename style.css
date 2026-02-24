@@ -1,0 +1,113 @@
+/* Custom styles for LMS investor pitch */
+
+/* Global font size reduction */
+.reveal {
+  font-size: 28px;
+}
+
+.reveal h1 {
+  font-size: 1.6em;
+}
+
+.reveal h2 {
+  font-size: 1.3em;
+  color: #58a6ff;
+  font-weight: 700;
+  text-transform: none;
+  margin-bottom: 0.4em;
+}
+
+.reveal h3 {
+  font-size: 0.95em;
+  color: #f0f6fc;
+  font-weight: 600;
+  text-transform: none;
+}
+
+.reveal p,
+.reveal li {
+  font-size: 0.82em;
+  line-height: 1.4;
+}
+
+.reveal blockquote {
+  background: rgba(88, 166, 255, 0.08);
+  border-left: 4px solid #58a6ff;
+  padding: 0.6em 1.2em;
+  font-style: italic;
+  width: 85%;
+  margin: 0.5em auto;
+  border-radius: 6px;
+  font-size: 0.78em;
+}
+
+.reveal table {
+  font-size: 0.62em;
+  margin: 0 auto;
+}
+
+.reveal table th {
+  background: rgba(88, 166, 255, 0.15);
+  color: #58a6ff;
+  font-weight: 600;
+  padding: 0.3em 0.6em;
+}
+
+.reveal table td {
+  border-color: rgba(240, 246, 252, 0.1);
+  padding: 0.25em 0.6em;
+}
+
+.reveal .columns {
+  display: flex;
+  gap: 1.5em;
+}
+
+.reveal .column h3 {
+  font-size: 0.9em;
+  color: #58a6ff;
+  margin-bottom: 0.3em;
+}
+
+.reveal ul li {
+  margin-bottom: 0.2em;
+  line-height: 1.35;
+}
+
+.reveal ol li {
+  margin-bottom: 0.2em;
+  line-height: 1.35;
+}
+
+.reveal code {
+  font-size: 0.8em;
+}
+
+.reveal .slide-number {
+  font-size: 0.55em;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.reveal .footer {
+  font-size: 0.5em;
+  color: rgba(255, 255, 255, 0.3);
+}
+
+/* Mermaid diagram styling */
+.reveal .mermaid svg {
+  max-width: 100%;
+  max-height: 450px;
+}
+
+.reveal .fragment.visible {
+  opacity: 1;
+}
+
+/* Tighter spacing for slides with lots of content */
+.reveal .slides section {
+  padding: 0.3em;
+}
+
+.reveal .slides section .columns {
+  margin-top: 0.3em;
+}

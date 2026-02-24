@@ -1,0 +1,305 @@
+---
+title: "LMS — Бъдещето на образованието"
+subtitle: "AI-първа платформа за управление на обучението"
+author: "Инвеститорска презентация"
+date: "Февруари 2026"
+format:
+  revealjs:
+    theme: night
+    transition: slide
+    slide-number: true
+    hash-type: number
+    center: true
+    width: 1280
+    height: 720
+    margin: 0.1
+    highlight-style: monokai
+    footer: "LMS — Поверително"
+    logo: ""
+    css: style.css
+---
+
+## Пазарна възможност в Европа {.center}
+
+:::: {.columns}
+
+::: {.column width="50%"}
+
+### €7.36 → €24.95 млрд.
+
+Ръст на [европейския LMS пазар](https://www.marketresearchfuture.com/reports/europe-learning-management-systems-market-21601) от **2025** до **2032** (CAGR ~19%)
+
+:::
+
+::: {.column width="50%"}
+
+### €54.15 → €142.44 млрд.
+
+[Европейският EdTech пазар](https://www.marketdataforecast.com/market-reports/europe-edtech-market) расте с CAGR **12.85%** до 2033
+
+:::
+
+::::
+
+::: {.notes}
+Европа е вторият по големина LMS пазар в света. GDPR и CPD регулациите стимулират търсенето на платформи с вградени одит логове.
+:::
+
+---
+
+## Проблемът: Moodle доминира, но стагнира {.center}
+
+::: {.incremental}
+
+- Moodle държи [над 50% пазарен дял](https://6sense.com/tech/learning-management-systems/moodle-market-share) в Европа, но губи позиции — **−3% за 8 години** ([ListEdTech](https://onedtech.philhillaa.com/p/observations-on-higher-ed-lms-market))
+- Безплатен, но с [високи скрити разходи](https://www.docebo.com/learning-network-blog/moodle-alternatives/) — хостинг, поддръжка, ИТ екип, плъгини
+- [Остарял интерфейс](https://www.talentlms.com/blog/moodle-alternatives/) — „Learners check out because Moodle's clunky interface feels stuck in the past"
+- AI функциите в Moodle 5.0 са [ограничени и без контекст](https://blogs.nottingham.ac.uk/learningtechnology/2025/07/21/moodle-4-5-and-ai/) — AI не разбира съдържанието на курса
+
+:::
+
+---
+
+## Moodle срещу LMS: AI сравнение {.center}
+
+:::: {.columns}
+
+::: {.column width="50%"}
+
+### Moodle 5.0
+
+- [Три AI функции](https://docs.moodle.org/501/en/AI_tools) (генериране на текст, изображение, резюме)
+- AI **не познава курсовото съдържание**
+- Студентите имат **само бутон „Обобщи"**
+- Изисква външен API ключ (OpenAI/Ollama)
+- [Нестабилни плъгини](https://moodle.org/plugins/local_geniai) — GeniAI чупи TinyMCE редактора
+
+:::
+
+::: {.column width="50%"}
+
+### LMS
+
+- **40+ контекстни + 20+ инструмента за действие**
+- AI **разбира курса** — задачи, рубрики, модули, оценки
+- AI създава, редактира, оценява **директно**
+- Парсва учебни програми (PDF/Word/PPT)
+- Вграден, не зависи от плъгини
+
+:::
+
+::::
+
+---
+
+## Нашето решение {.center}
+
+### LMS е изграден с AI в ядрото — не като добавка
+
+<br>
+
+> Платформа, при която изкуственият интелект не е допълнителна функция, а фундаменталната архитектура, върху която е построено всичко.
+
+<br>
+
+Докато [Moodle и Canvas „чакат и експериментират"](https://onedtech.philhillaa.com/p/observations-on-higher-ed-lms-market) с AI, ние го поставяме в центъра.
+
+---
+
+## Какво може AI асистентът? {.center}
+
+::: {.incremental}
+
+- **Генерира съдържание** — задачи, тестове, модули, обявления от обикновен текст
+- **Помага при оценяване** — предлага оценки и обратна връзка на база рубрики
+- **Парсва учебни курсове и програми** — AI извлича структурата на един курс/програма от PDF, Word или PPT файлове
+- **Гласов вход и изход** — достъпност за всички потребители
+- **Агентно поведение** — не само отговаря, а **действа** в платформата
+
+:::
+
+---
+
+## Техническа архитектура {.center}
+
+```{mermaid}
+%%| fig-width: 10
+flowchart LR
+    A[Потребител] --> B[Vanilla JS Frontend]
+    B --> C[Supabase PostgreSQL + Auth]
+    B --> D[Gemini AI Edge Function]
+    C --> E[Row-Level Security]
+    C --> F[Одит лог]
+    D --> G[40+ AI инструмента]
+```
+
+---
+
+## Защо е важна архитектурата? {.center}
+
+:::: {.columns}
+
+::: {.column width="33%"}
+
+### Нулеви зависимости
+
+Vanilla JavaScript —
+без React, без Angular,
+без build pipeline.
+
+**По-малък екип, по-бърз продукт.**
+
+:::
+
+::: {.column width="33%"}
+
+### GDPR по дизайн
+
+Row-Level Security в PostgreSQL —
+изолацията на данни е **гарантирана от базата**.
+[Moodle изисква](https://docs.moodle.org/501/en/GDPR) допълнителни плъгини и Privacy Officer.
+
+:::
+
+::: {.column width="33%"}
+
+### Без скрити разходи
+
+Supabase + Edge Functions =
+без сървъри, без ИТ екип.
+[Moodle изисква](https://www.docebo.com/learning-network/blog/moodle-alternatives/) хостинг, поддръжка и плъгин мениджмънт.
+
+:::
+
+::::
+
+---
+
+## Мулти-тенант от ден първи {.center}
+
+::: {.incremental}
+
+- Всяка организация (училище, университет) има **собствени членове, администратори и курсове**
+- Една инсталация обслужва **множество институции** — SaaS модел с високи маржове
+- **Неизменяем одит лог** — ключово за [GDPR](https://docs.moodle.org/501/en/GDPR_FAQ) съответствие в ЕС (глоби до **€20 млн. или 4% от оборота**)
+- **Google OAuth** за сигурна автентикация — без пароли за управление
+
+:::
+
+---
+
+## Стандарти за оперативна съвместимост {.center}
+
+| Стандарт | Предназначение |
+|:---------|:---------------|
+| **LTI 1.3** | Интеграция с външни образователни инструменти |
+| **OneRoster 1.2** | Синхронизация на студентски регистри от SIS |
+| **Common Cartridge 1.4** | Импорт/експорт на курсово съдържание |
+| **QTI 3.0** | Обмен на банки с въпроси между платформи |
+| **Caliper Analytics** | Стандартизирана учебна аналитика |
+
+<br>
+
+> [Фрагментацията](https://www.edtecheurope.org/) на европейските образователни системи изисква пълна стандартизация. Повечето стартъпи я пропускат.
+
+---
+
+## Конкурентно сравнение {.center}
+
+| Функция | [Moodle](https://moodle.org) | [Canvas](https://www.instructure.com) | [D2L](https://www.d2l.com) | **LMS** |
+|:--------|:------:|:------:|:---:|:-------:|
+| AI агент с действия | ❌ | ❌ | ❌ | ✅ |
+| AI разбира курсовия контекст | [❌](https://blogs.nottingham.ac.uk/learningtechnology/2025/07/21/moodle-4-5-and-ai/) | ❌ | ❌ | ✅ |
+| Парсване на учебни програми | ❌ | ❌ | ❌ | ✅ |
+| Cloud-native (без self-hosting) | ❌ | ✅ | ✅ | ✅ |
+| GDPR одит лог вграден | ❌ | ✅ | ✅ | ✅ |
+| Мулти-тенант | ❌ | ✅ | ✅ | ✅ |
+| Образователни стандарти | ✅ | ✅ | ✅ | ✅ |
+| Ниски инфраструктурни разходи | ❌ | ❌ | ❌ | ✅ |
+
+---
+
+## Пълен набор от функции {.center}
+
+:::: {.columns}
+
+::: {.column width="50%"}
+
+- Курсове (чернова / публикувани)
+- Задачи с рубрики
+- Тестове (MC, T/F, есе, подреждане)
+- Грейдбук с категории и тежести
+- Speed Grader
+
+:::
+
+::: {.column width="50%"}
+
+- Обявления (с фиксиране)
+- Дискусионни форуми
+- Модули за организация на съдържание
+- Файлов мениджър с drag-and-drop
+- Календар с крайни срокове
+
+:::
+
+::::
+
+---
+
+## ЕС контекст: Защо сега? {.center}
+
+::: {.incremental}
+
+- [EU Digital Education Action Plan](https://education.ec.europa.eu/node/2464) — **€1.5 млрд. бюджет** (2021–2027) за дигитална трансформация
+- [Digital Europe Programme](https://digital-strategy.ec.europa.eu/en/policies/digital-skills) инвестира **€294 млн.** в AI, data science и cloud умения
+- [European Innovation Council](https://www.eu-startups.com/2025/12/ai-education-trends-for-2026-how-european-classrooms-are-shaping-the-future-startup-talent-pipeline-sponsored/) — **€1.4 млрд.** за deep tech стартъпи през 2025
+- ЕС EdTech секторът обхваща [7,800+ компании и 400,000 служители](https://www.edtecheurope.org/), но е фрагментиран — възможност за консолидация
+
+:::
+
+---
+
+## Инвестиционна теза {.center}
+
+::: {.incremental}
+
+1. **Европейски LMS пазар от €25 млрд.** до 2032 — доминиран от остаряващ Moodle
+2. **AI-native архитектура** — единственото предимство, което Moodle не може да копира без пълно пренаписване
+3. **Cloud-native = без скрити разходи** — Supabase + Edge Functions vs. Moodle self-hosting
+4. **GDPR по дизайн** — RLS, одит логове, OAuth — не „плъгини за съответствие"
+5. **Институционална готовност** — LTI, OneRoster, QTI, Caliper — ключ за европейски университети
+
+:::
+
+---
+
+## Creative Destruction{.center}
+
+<br>
+
+### Moodle е бил революция преди 20 години.
+
+### Днес светът се нуждае от AI-native LMS.
+
+<br>
+
+:::{.fragment}
+*Ние не подобряваме Moodle. Ние го заместваме.*
+:::
+
+---
+
+## Благодарим за вниманието {.center}
+
+<br>
+
+### Контакт
+
+📧 victor.st.avramov@gmail.com
+
+<br>
+
+::: {.fragment}
+*LMS — интелигентно образование за следващото поколение*
+:::
